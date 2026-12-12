@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chaos Department</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap');
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#101014;
+  color:#f5f5f5;
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
+}
+
+header {
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #292931;
+}
+
+.logo {
+  font-family:Syne;
+  font-size:22px;
+  color:#c7ff57;
+}
+
+.status { color:#c7ff57;font-size:12px; }
+
+main {
+  max-width:900px;
+  margin:65px auto;
+  padding:20px;
+}
+
+h1 {
+  font-family:Syne;
+  font-size:clamp(40px,8vw,75px);
+  line-height:1;
+  margin:15px 0;
+}
+
+h1 span { color:#c7ff57; }
+
+.subtitle { color:#aaa; }
+
+.panel {
+  background:#19191f;
+  border:1px solid #303039;
+  border-radius:20px;
+  padding:30px;
+  margin-top:35px;
+}
+
+.question {
+  font-size:25px;
+  font-weight:bold;
+  min-height:75px;
+}
+
+button {
+  background:#c7ff57;
+  border:0;
+  border-radius:10px;
+  padding:14px 20px;
+  font-weight:bold;
+  font-family:inherit;
+  cursor:pointer;
+  transition:.2s;
+  margin:6px 4px 6px 0;
+}
+
+button:hover {
+  transform:translateY(-3px) rotate(-1deg);
+  box-shadow:0 5px 25px #c7ff5740;
+}
+
+.secondary {
+  background:#292932;
+  color:white;
+}
+
+.result {
+  color:#c7ff57;
+  font-size:19px;
+  margin-top:20px;
+  min-height:35px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+
+.stat {
+  background:#202027;
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  font-size:27px;
+  color:#c7ff57;
+}
+
+.feed {
+  margin-top:35px;
+}
+
+.feed-item {
+  background:#19191f;
+  border-left:3px solid #c7ff57;
+  padding:15px;
+  border-radius:8px;
+  margin:10px 0;
+  animation:appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity:0;transform:translateY(10px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+footer {
+  text-align:center;
+  padding:35px;
+  color:#777;
+}
+
+#toast {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#c7ff57;
+  color:#101014;
+  padding:15px;
+  border-radius:12px;
+  font-weight:bold;
+  display:none;
+}
+
+@media(max-width:550px) {
+  .stats { grid-template-columns:1fr; }
+  .panel { padding:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CHAOS DEPT.™</div>
+  <div class="status">● SYSTEM UNSTABLE</div>
+</header>
+
+<main>
+
+<p style="color:#c7ff57">WELCOME, QUESTIONABLE HUMAN.</p>
+
+<h1>WELCOME TO<br>YOUR <span>DOWNFALL.</span></h1>
+
+<p class="subtitle">
+  A website with absolutely no purpose.
+  And somehow, you're still here.
+</p>
+
+<div class="panel">
+  <p style="color:#c7ff57">01 / THE QUESTION MACHINE</p>
+
+  <div class="question" id="question">
+    Ready to question your life choices?
+  </div>
+
+  <button onclick="newQuestion()">GIVE ME CHAOS ↗</button>
+  <button class="secondary" onclick="answer()">ANSWER IT</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong id="clicks">0</strong>
+    Clicks wasted
+  </div>
+  <div class="stat">
+    <strong id="level">1</strong>
+    Chaos level
+  </div>
+  <div class="stat">
+    <strong id="coins">0</strong>
+    Fake money
+  </div>
+</div>
+
+<div class="panel">
+  <p style="color:#c7ff57">02 / YOUR DAILY DESTINY</p>
+
+  <div class="question" id="destiny">
+    Your destiny is loading...
+  </div>
+
+  <button onclick="getDestiny()">REVEAL MY FATE</button>
+</div>
+
+<div class="panel">
+  <p style="color:#c7ff57">03 / CONFESSIONS</p>
+
+  <p>Tell the machine something completely random.</p>
+
+  <input id="confession"
+    placeholder="I once..."
+    style="width:100%;padding:14px;background:#292932;border:0;border-radius:9px;color:white;font-size:15px">
+
+  <button onclick="confess()">SUBMIT CONFESSION</button>
+
+  <div class="result" id="confessionResult"></div>
+</div>
+
+<div class="feed">
+  <h2>THE CHAOS FEED</h2>
+  <div id="feed"></div>
+</div>
+
+<div class="panel" style="text-align:center">
+  <h2>THINK YOU'VE SEEN EVERYTHING?</h2>
+  <p>That's adorable.</p>
+  <button onclick="secret()">DO NOT PRESS</button>
+</div>
+
+</main>
+
+<footer>
+  CHAOS DEPARTMENT © 2026<br>
+  No thoughts. Just clicks.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+
+let clicks = 0;
+let coins = 0;
+
+const questions = [
+ "Would you rather fight 100 duck-sized horses or one horse-sized duck?",
+ "If your fridge could talk, what would it expose?",
+ "What's the most suspicious thing you could do in a library?",
+ "Would you trust a penguin with your bank account?",
+ "If you became invisible for 10 minutes, what would you do?",
+ "Why is cereal soup? DEFEND YOURSELF.",
+ "Would you rather have spaghetti hair or sneeze glitter?",
+ "What would your villain origin story be?",
+ "If your pet became president, what would its first law be?",
+ "What's a conspiracy theory you could invent right now?",
+ "Would you survive a zombie apocalypse? Be honest.",
+ "What is the most useless superpower imaginable?",
+ "If aliens visited Earth, what would embarrass us first?",
+ "Would you eat a sandwich made by a suspicious wizard?",
+ "If your life had a loading screen, what tip would it show?"
+];
+
+const destinies = [
+ "You will become famous for something deeply embarrassing.",
+ "A pigeon is judging your decisions.",
+ "Your future contains an unnecessary amount of cheese.",
+ "You are destined to become a professional napper.",
+ "A mysterious opportunity awaits. It is probably homework.",
+ "You will accidentally become the CEO of something.",
+ "Your aura is currently buffering.",
+ "You shall find a mysterious sock. Its pair is missing.",
+ "The universe has left you on read."
+];
+
+const events = [
+ "Someone somewhere just forgot why they entered a room.",
+ "A duck has gained confidence today.",
+ "Breaking news: absolutely nothing happened.",
+ "Your brain has opened 47 unnecessary tabs.",
+ "A potato is having a better day than you.",
+ "An NPC has noticed you.",
+ "The WiFi spirits are testing your patience.",
+ "You have been randomly selected for absolutely nothing."
+];
+
+function updateStats() {
+ clicks++;
+ coins += Math.floor(Math.random()*5)+1;
+
+ document.getElementById("clicks").textContent=clicks;
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("level").textContent=
+ Math.floor(clicks/10)+1;
+}
+
+function newQuestion() {
+ updateStats();
+
+ let q=questions[Math.floor(Math.random()*questions.length)];
+
+ document.getElementById("question").textContent=q;
+ document.getElementById("result").textContent="";
+ addFeed("NEW QUESTION: "+q);
+}
+
+function answer() {
+ updateStats();
+
+ const responses=[
+ "INCORRECT. Even if there was no correct answer.",
+ "The council has rejected your response.",
+ "Interesting. Concerning, but interesting.",
+ "We need to talk about your decision-making.",
+ "The machine respects your confidence.",
+ "Your answer has been sent to the pigeon committee."
+ ];
+
+ document.getElementById("result").textContent=
+ responses[Math.floor(Math.random()*responses.length)];
+
+}
+
+function getDestiny() {
+ updateStats();
+
+ document.getElementById("destiny").textContent=
+ destinies[Math.floor(Math.random()*destinies.length)];
+
+}
+
+function confess() {
+ const value=document.getElementById("confession").value.trim();
+
+ if(!value) {
+   document.getElementById("confessionResult").textContent=
+   "HELLO?? GIVE US SOMETHING.";
+   return;
+ }
+
+ updateStats();
+
+ document.getElementById("confessionResult").textContent=
+ "CONFESSION ACCEPTED. Your reputation has decreased by 3.";
+
+ addFeed("CONFESSION: "+value);
+ document.getElementById("confession").value="";
+}
+
+function addFeed(message) {
+ const feed=document.getElementById("feed");
+ const item=document.createElement("div");
+
+ item.className="feed-item";
+ item.textContent=message;
+
+ feed.prepend(item);
+
+ if(feed.children.length>15) {
+   feed.lastElementChild.remove();
+ }
+}
+
+function secret() {
+ updateStats();
+
+ const messages=[
+ "YOU FOOL. YOU HAVE ACTIVATED THE DUCK PROTOCOL.",
+ "There is no secret. Or is there?",
+ "Achievement unlocked: Professional Button Presser.",
+ "The website is now emotionally attached to you.",
+ "You found absolutely nothing. Congratulations.",
+ "SYSTEM ERROR: Too much personality detected."
+ ];
+
+ const msg=messages[Math.floor(Math.random()*messages.length)];
+
+ const toast=document.getElementById("toast");
+ toast.textContent=msg;
+ toast.style.display="block";
+
+ setTimeout(()=>toast.style.display="none",3000);
+
+ addFeed(msg);
+}
+
+// Automatic chaos events
+setInterval(()=>{
+ const event=events[Math.floor(Math.random()*events.length)];
+ addFeed("LIVE EVENT: "+event);
+},12000);
+
+// Initial welcome
+addFeed("SYSTEM ONLINE. YOUR DECISIONS ARE BEING QUESTIONED.");
+getDestiny();
+
+</script>
+</body>
+</html>
